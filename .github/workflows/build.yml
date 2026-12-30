@@ -1,0 +1,14 @@
+name: Compilar NDS
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o roblox_ds_proyecto.zip -d juego
+      - run: docker run --rm -v "$PWD/juego:/juego" -w /juego devkitpro/devkitarm:latest make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roblox_ds
+          path: juego/roblox_ds.nds
+          if-no-files-found: error
